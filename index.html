@@ -115,6 +115,36 @@ nav button[aria-selected=true]{background:#fff;color:#000}
 .fire{font-weight:800;white-space:nowrap}
 .ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-weight:600;margin-top:8px}
 </style>
+<style>
+:root{--bg:#000;--line:rgba(205,212,222,.22);--mute:#9aa0aa;--silver:linear-gradient(110deg,#8d949e 0%,#f7f9fc 22%,#aeb5bf 40%,#fff 55%,#848b95 75%,#e4e8ee 88%,#8d949e 100%)}
+.blob{opacity:.32!important}
+.card{background:linear-gradient(150deg,rgba(220,228,240,.11),rgba(12,12,14,.72) 38%,rgba(10,10,12,.8) 70%,rgba(200,208,220,.08));box-shadow:inset 0 1px 0 rgba(235,240,250,.45),0 16px 40px rgba(0,0,0,.7)}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 62%,#dfe5ee 78%,#fff 82%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 6s linear infinite}
+.card{position:relative}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes orbit{to{--a:360deg}}
+h1,.stats b,.verse p{background:var(--silver);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important;animation:shine 5s linear infinite}
+.verse p{animation:appear 1.6s ease both,shine 7s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+.cross{filter:drop-shadow(0 0 8px #cfd6e0)}
+.cross path{fill:#e6eaf0}
+button:not(.ghost):not(nav button):not(.days button):not(.avs button){background:var(--silver);background-size:250% 100%;color:#07080a;animation:shine 6s linear infinite}
+.ghost{border-color:rgba(205,212,222,.35)!important}
+.fill{background:var(--silver);background-size:200% 100%;box-shadow:0 0 12px #cfd6e0aa}
+.days button.done,.marks span.on,nav button[aria-selected=true]{background:linear-gradient(145deg,#fff,#b9c0ca 50%,#eef1f5)!important;color:#07080a!important;border-color:#fff!important}
+.days button.sel{box-shadow:0 0 0 2px #000,0 0 0 4px #dfe5ee,0 0 18px #dfe5ee99}
+.days button{animation:dayIn .5s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes dayIn{from{opacity:0;transform:scale(.3) rotate(-30deg)}}
+.row.me{box-shadow:0 0 18px #cfd6e044;border-color:#dfe5ee}
+input:focus,textarea:focus{outline:1px solid #e6eaf0;box-shadow:0 0 14px #cfd6e066}
+#login{background:radial-gradient(circle at 50% 28%,#1b1e24,#000 65%)}
+.star{position:fixed;z-index:-1;width:2px;height:2px;border-radius:50%;background:#e6eaf0;box-shadow:0 0 6px #fff;animation:twinkle 3s ease-in-out infinite alternate;pointer-events:none}
+@keyframes twinkle{from{opacity:.05;transform:translateY(0)}to{opacity:.8;transform:translateY(-14px)}}
+.reveal{opacity:0;transform:translateY(34px) scale(.96)}
+.card.reveal{animation:none}
+#app .card{transition:opacity .7s,transform .7s cubic-bezier(.3,1.4,.5,1),border-color .3s}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 <div class="blob" style="background:#5c5c5c;top:-15vmin;right:-20vmin"></div>
@@ -144,6 +174,8 @@ nav button[aria-selected=true]{background:#fff;color:#000}
 <div id="msg"></div>
 <div class="stats"><div><b id="sDone">٠</b><span>يوم خلصته</span></div><div><b id="sStreak">٠</b><span>استريك 🔥</span></div><div><b id="sLeft">٣٠</b><span>يوم فاضل</span></div></div>
 <div class="p"><div class="top"><span>تقدمك</span><span id="pct">٠٪</span></div><div class="bar"><div class="fill" id="fill"></div></div></div>
+<p id="totals"></p>
+<p id="next"></p>
 <div class="marks" id="marks"><span data-n="7">أسبوع</span><span data-n="14">أسبوعين</span><span data-n="21">٣ أسابيع</span><span data-n="30">التاج 🏆</span></div>
 
 </section>
@@ -152,8 +184,19 @@ nav button[aria-selected=true]{background:#fff;color:#000}
 <h2 id="dayTitle"></h2>
 <div class="two">
 <label>الإنجيل أو السفر<input id="book" list="books" maxlength="60" placeholder="مثلاً: إنجيل يوحنا"></label>
-<label>الإصحاح<input id="chapter" inputmode="numeric" maxlength="12" placeholder="٣"></label>
 </div>
+<style>
+.two{grid-template-columns:1fr}
+#chBox{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#chBox input{width:72px;text-align:center;animation:chIn .4s cubic-bezier(.3,2,.5,1) backwards}
+#chBox button{width:auto;padding:8px 14px}
+@keyframes chIn{from{opacity:0;transform:scale(.4)}}
+#next{text-align:center;margin:10px 0 0;font-size:.9rem;color:var(--mute)}
+#totals{text-align:center;margin:8px 0 0;font-weight:800}
+</style>
+<label id="chLabel">الإصحاحات اللي قريتها</label>
+<div id="chBox" role="group" aria-labelledby="chLabel"><button type="button" class="ghost" id="addCh">+ إصحاح كمان</button></div>
+<input type="hidden" id="chapter">
 <datalist id="books"></datalist>
 <label>الآية اللي شدتك (محدش هيشوفها غيرك)<textarea id="verse" rows="3" maxlength="600"></textarea></label>
 <label class="check"><input type="checkbox" id="done">قرأت ✅</label>
@@ -204,7 +247,14 @@ function calc(){
   return {done:d.length,streak,last:streak&&profile.start?addDays(profile.start,end-1):''};
 }
 const read=()=>({book:$('book').value.trim(),chapter:$('chapter').value.trim(),verse:$('verse').value.trim(),done:$('done').checked});
-function fill(d){for(const k of['book','chapter','verse'])$(k).value=d[k]||'';$('done').checked=!!d.done}
+const boxes=()=>[...$('chBox').querySelectorAll('input')];
+const syncCh=()=>$('chapter').value=boxes().map(i=>i.value.trim()).filter(Boolean).join('، ');
+function addBox(v=''){const i=el('input');i.inputMode='numeric';i.maxLength=7;i.value=v;i.placeholder='٣';i.setAttribute('aria-label','رقم الإصحاح');
+  i.addEventListener('input',()=>{syncCh();dirty=true});i.addEventListener('keydown',e=>{if(e.key==='Enter')saveDay()});$('chBox').insertBefore(i,$('addCh'));return i}
+$('addCh').onclick=()=>{if(boxes().length<20)addBox().focus()};
+function countCh(t){return String(t||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).split(/[،,]+/).reduce((n,x)=>{if(!x.trim())return n;const m=x.match(/^\s*(\d+)\s*-\s*(\d+)\s*$/);return n+(m&&+m[2]>=+m[1]?Math.min(150,m[2]-m[1]+1):1)},0)}
+function fill(d){$('book').value=d.book||'';$('verse').value=d.verse||'';$('done').checked=!!d.done;
+  boxes().forEach(i=>i.remove());(d.chapter?String(d.chapter).split(/[،,]+/):['']).forEach(x=>addBox(x.trim()));syncCh()}
 const say=t=>$('status').textContent=t;
 let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const b=el('i','bit');b.style.cssText=`left:${Math.random()*100}vw;background:${['#fff','#bdbdbd','#7a7a7a','#e5e5e5'][i%4]};animation-delay:${Math.random()*.6}s`;document.body.append(b);setTimeout(()=>b.remove(),2800)}}
@@ -238,6 +288,11 @@ function render(){
   $('sDone').textContent=ar(n);$('sStreak').textContent=ar(c.streak);$('sLeft').textContent=ar(30-n);
   $('pct').textContent=ar(Math.round(n/30*100))+'٪';$('fill').style.width=(n/30*100)+'%';
   $('msg').textContent=n===30?`مبروك يا ${name}! كملت التحدي 🏆`:n>=21?`قربت جداً يا ${name}، ما توقفش`:n>=14?`نص الطريق وزيادة يا ${name} 💪`:n>=7?`أسبوع وأكتر، عاش يا ${name}`:n?`بداية قوية يا ${name}`:`أول خطوة أهم خطوة يا ${name}`;
+  const total=Object.values(days).filter(d=>d.done).reduce((t,d)=>t+countCh(d.chapter),0);
+  let best=0,run=0;for(let k=1;k<=30;k++){run=days[k]?.done?run+1:0;best=Math.max(best,run)}
+  $('totals').textContent=`📖 ${ar(total)} إصحاح · 🏅 أطول استريك ${ar(best)}`;
+  const goal=[3,7,14,21,30].find(g=>g>n);
+  $('next').textContent=goal?`فاضلك ${ar(goal-n)} يوم قراءة وتوصل لهدف الـ${ar(goal)} 🎯`:'وصلت لكل الأهداف 👑';
   [...$('marks').children].forEach(m=>m.classList.toggle('on',n>=+m.dataset.n));
   [...$('days').children].forEach((b,i)=>{const k=i+1;b.classList.toggle('done',!!days[k]?.done);b.classList.toggle('sel',k===sel);b.classList.toggle('now',k===dayNow())});
   $('dayTitle').textContent='اليوم '+ar(sel);
@@ -284,10 +339,10 @@ for(let i=1;i<=30;i++){const b=el('button',null,ar(i));b.type='button';b.onclick
   const h=$('dayTitle');h.classList.remove('swap');void h.offsetWidth;h.classList.add('swap')};$('days').append(b)}
 function tab(board_){$('tabMe').hidden=board_;$('tabBoard').hidden=!board_;$('navMe').setAttribute('aria-selected',!board_);$('navBoard').setAttribute('aria-selected',board_);if(board_)renderBoard();scrollTo({top:0,behavior:'smooth'})}
 $('navMe').onclick=()=>tab(false);$('navBoard').onclick=()=>tab(true);
-['book','chapter','verse'].forEach(i=>$(i).addEventListener('input',()=>dirty=true));
-['book','chapter'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')saveDay()}));
+['book','verse'].forEach(i=>$(i).addEventListener('input',()=>dirty=true));
+['book'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')saveDay()}));
 $('saveBtn').onclick=saveDay;
-$('done').onchange=async()=>{const on=$('done').checked;if(await saveDay()&&on){party();toast(CHEER[sel%CHEER.length])}};
+$('done').onchange=async()=>{const on=$('done').checked;if(await saveDay()&&on){party();const k=countCh(days[sel]?.chapter),n=calc().done;toast([3,7,14,21,30].includes(n)?`إنجاز جديد! وصلت لـ${ar(n)} يوم 🏆`:k>1?`عاش! ${ar(k)} إصحاحات في يوم واحد 🚀`:CHEER[sel%CHEER.length])}};
 $('copy').onclick=async()=>{const d=read(),c=calc();
   try{await navigator.clipboard.writeText(`تحدي ٣٠ يوم — اليوم ${ar(sel)} ${d.done?'✅':'⏳'}\n${d.book}${d.chapter?' — إصحاح '+d.chapter:''}\n${d.verse}\nالاستريك: ${ar(c.streak)} 🔥`);say('اتنسخ ✔️')}catch{say('النسخ ما اشتغلش على المتصفح ده.')}};
 const VAPID='BMriFrn5WdtK_Zfq568aYp_z9ZFnK8Pbxo0HyHbOdBHle7QLLwZH1TFdEjQXaINDUHCqHl4_lT-MBnxZ_0UNpIY';
@@ -316,6 +371,7 @@ addEventListener('click',e=>{if(!e.clientX&&!e.clientY)return;const r=el('i','ri
 addEventListener('pointerdown',e=>{const t=e.target.closest('button,input,textarea,label');if(!t)return;t.classList.add('press');
   const up=()=>{setTimeout(()=>t.classList.remove('press'),110);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)});
 
+fill({});
 try{
   const base='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
   const [A,au,fr]=await Promise.all(['app','auth','firestore'].map(n=>import(base+n+'.js')));
@@ -338,6 +394,37 @@ try{
     }catch(e){$('lerr').textContent='ما قدرتش أحمّل بياناتك. راجع قواعد Firestore وحدّث الصفحة.'}
   });
 }catch{$('lerr').textContent='ما قدرتش أحمّل Firebase. اتأكد من النت وحدّث الصفحة.'}
+</script>
+<script type="module">
+for(let i=0;i<40;i++){const d=document.createElement('i');d.className='star';d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${-Math.random()*3}s;animation-duration:${2+Math.random()*3}s`;document.body.append(d)}
+document.querySelectorAll('#days button').forEach((b,i)=>b.style.animationDelay=i*25+'ms');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('reveal');io.unobserve(e.target)}}));document.querySelectorAll('#app .card').forEach(c=>{c.classList.add('reveal');io.observe(c)})}
+</script>
+<script type="module">
+let ctx,out;
+// calm synthesized bells with a soft echo, no audio files
+function setup(){
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  out=ctx.createBiquadFilter();out.type='lowpass';out.frequency.value=3200;out.connect(ctx.destination);
+  const d=ctx.createDelay(),fb=ctx.createGain(),wet=ctx.createGain();d.delayTime.value=.23;fb.gain.value=.32;wet.gain.value=.28;
+  out.connect(d);d.connect(fb).connect(d);d.connect(wet).connect(ctx.destination);
+}
+function bell(notes,vol,len){
+  try{ctx||setup();ctx.resume();
+    notes.forEach(([f,at])=>[[1,1],[2,.22],[3,.07]].forEach(([mult,amp])=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+at,end=t+len/mult;
+      o.frequency.value=f*mult;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*amp,t+.025);g.gain.exponentialRampToValueAtTime(.0001,end);
+      o.connect(g).connect(out);o.start(t);o.stop(end+.05)}))}catch{}
+}
+const PENTA=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='saveBtn')return;
+  if(b.closest('nav'))bell([[392,0],[523.25,.09]],.045,.9);
+  else if(b.closest('#days'))bell([[PENTA[[...b.parentNode.children].indexOf(b)%PENTA.length],0]],.05,.9);
+  else bell([[329.63,0]],.035,.45)},true);
+const toast=document.getElementById('toast'), status=document.getElementById('status');
+let shown=false,last=0;
+// finished reading: a rising church-bell chord
+new MutationObserver(()=>{const v=toast.classList.contains('show');if(v&&!shown){last=Date.now();bell([[261.63,0],[392,.16],[523.25,.32],[659.25,.5]],.075,2.6)}shown=v}).observe(toast,{attributes:true});
+new MutationObserver(()=>{if(status.textContent.startsWith('اتحفظ')&&Date.now()-last>800)setTimeout(()=>{if(Date.now()-last>800)bell([[392,0],[587.33,.14]],.06,1.4)},60)}).observe(status,{childList:true});
 </script>
 </body>
 </html>
