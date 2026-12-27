@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050505">
 <title>تحدي ٣٠ يوم مع الإنجيل</title>
-<meta name="claude:search" content="تحدي قراءة الإنجيل لمدة ٣٠ يوم لصديقين. كل واحد يسجل السفر والإصحاح والآية اللي لمسته ويعلّم على اليوم. فيه شريط تقدم وسلسلة أيام متواصلة.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#050505;--line:rgba(255,255,255,.2);--ink:#fff;--mute:#a3a3a3;--gold:#ffffff;--rose:#6b6b6b;--green:#ffffff}
@@ -18,24 +18,11 @@ h2{font-size:1.05rem;margin:0 0 10px}
 .card{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 45%,rgba(255,255,255,.11));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.15),0 12px 34px rgba(0,0,0,.35);border:1px solid var(--line);border-radius:28px;padding:16px;margin:14px 0;animation:up .6s ease backwards}
 @keyframes up{from{opacity:0;transform:translateY(20px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="blob" style="background:#5c5c5c;top:-15vmin;right:-20vmin"></div>
-<div class="blob" style="background:#3a3a3a;top:40vh;left:-30vmin;animation-delay:-4s"></div>
-<div class="blob" style="background:#808080;bottom:-25vmin;right:-10vmin;animation-delay:-8s"></div>
-<main>
-<style>
+
 header p{text-align:center;color:var(--mute);margin:0}
 .cross{display:block;margin:auto;width:44px;animation:glow 2.5s ease-in-out infinite alternate}
 @keyframes glow{from{filter:drop-shadow(0 0 2px #ffffff)}to{filter:drop-shadow(0 0 16px #ffffff)}}
-</style>
-<header>
-<svg class="cross" viewBox="0 0 40 52"><path d="M16 2h8v12h12v8H24v28h-8V22H4v-8h12z" fill="#ffffff"/></svg>
-<h1>تحدي ٣٠ يوم مع الإنجيل</h1>
-<p id="today">كل يوم قراءة، من غير ما نقطع</p>
-</header>
-<style>
+
 .p{margin:10px 0}.p .top{display:flex;justify-content:space-between;gap:8px;font-weight:600}
 .bar{height:16px;background:rgba(0,0,0,.28);box-shadow:inset 0 2px 4px rgba(0,0,0,.4);border-radius:99px;overflow:hidden}
 .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose));background-size:200% 100%;transition:width 1s cubic-bezier(.3,1.4,.5,1);animation:flow 3s linear infinite}
@@ -46,8 +33,7 @@ input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold)}
 button{cursor:pointer;background:linear-gradient(180deg,#fff,#dcdcdc);color:#0a0a0a;font-weight:800;border:0;transition:transform .15s}
 button:active{transform:scale(.95)}
 .nameRow{display:flex;gap:8px}.nameRow button{width:auto}
-</style>
-<style>
+
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin:12px 0}
 .stats div{border:1px solid var(--line);border-radius:16px;padding:8px 4px;background:rgba(255,255,255,.06)}
 .stats b{display:block;font-size:1.8rem;line-height:1.4}.stats span{color:var(--mute);font-size:.8rem}
@@ -59,57 +45,25 @@ blockquote small{display:block;color:var(--mute);font-family:Cairo,sans-serif;fo
 .marks span.on{background:#fff;color:#000;border:1px solid #fff;font-weight:800;animation:pop .6s}
 #toast{position:fixed;left:16px;right:16px;bottom:20px;z-index:8;max-width:420px;margin:auto;background:#fff;color:#000;text-align:center;font-weight:800;border-radius:18px;padding:12px;transform:translateY(200%);visibility:hidden;transition:.45s cubic-bezier(.3,1.6,.5,1)}
 #toast.show{transform:none;visibility:visible}
-</style>
-<section class="card">
-<div id="msg"></div>
-<div class="stats"><div><b id="sDone">٠</b><span>يوم خلصته</span></div><div><b id="sStreak">٠</b><span>يوم متواصل</span></div><div><b id="sLeft">٣٠</b><span>يوم فاضل</span></div></div>
-<div class="marks" id="marks"><span data-n="7">أسبوع</span><span data-n="14">أسبوعين</span><span data-n="21">٣ أسابيع</span><span data-n="30">التاج 🏆</span></div>
-<blockquote>«سِرَاجٌ لِرِجْلِي كَلَامُكَ وَنُورٌ لِسَبِيلِي»<small>مزمور ١١٩: ١٠٥ (فان دايك)</small></blockquote>
-</section>
-<section class="card">
-<h2>تقدمكم</h2>
-<button type="button" id="edit">غيّر اسمك أو شكلك</button>
-<div id="players"></div>
-</section>
-<style>
+
 .days{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .days button{padding:0;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
 .days button.done{background:#fff;color:#000;animation:pop .5s}
 .days button.sel{border-color:var(--gold);box-shadow:0 0 14px #ffffff66}
 .days button.now{text-decoration:underline}
 @keyframes pop{50%{transform:scale(1.2)}}
-</style>
-<section class="card"><h2>الأيام</h2><div class="days" id="days"></div></section>
-<style>
+
 label{display:block;font-size:.9rem;color:var(--mute);margin-top:10px}
 .two{display:grid;grid-template-columns:2fr 1fr;gap:8px}
 .check{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:1.05rem;color:var(--ink);cursor:pointer}
 .check input{width:34px;height:34px;accent-color:var(--green)}
 #status{color:var(--mute);font-size:.9rem;min-height:1.6em;margin:8px 0 0;text-align:center}
-</style>
-<form class="card" id="form">
-<h2 id="dayTitle">اليوم ١</h2>
-<div class="two">
-<label>الإنجيل أو السفر<input id="book" list="books" maxlength="60" placeholder="مثلاً: إنجيل يوحنا"></label>
-<label>الإصحاح<input id="chapter" inputmode="numeric" maxlength="12" placeholder="٣"></label>
-</div>
-<datalist id="books"></datalist>
-<label>الآية اللي شدتك<textarea id="verse" rows="3" maxlength="600" placeholder="اكتب الآية أو رقمها"></textarea></label>
-<label class="check"><input type="checkbox" id="done">قرأت النهارده ✅</label>
-<button type="button" id="saveBtn">حفظ اليوم</button>
-<button type="button" id="copy" style="margin-top:8px">انسخ يومي وابعته لصاحبي</button>
-<p id="status" aria-live="polite"></p>
-</form>
-<style>
+
 .fr{border-top:1px solid var(--line);padding:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
-</style>
-<section class="card"><h2>صاحبك في اليوم ده</h2><div id="friend"></div></section>
-<style>
+
 .bit{position:fixed;top:-12px;width:9px;height:14px;pointer-events:none;animation:fall 2s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
-</style>
-</main>
-<style>
+
 #edit{background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:600}
 h1{letter-spacing:0;font-size:2rem}h2{font-weight:800;letter-spacing:0}
 .card{border-radius:22px}
@@ -123,167 +77,214 @@ button,.days button,input[type=checkbox]{position:relative;overflow:hidden;trans
 @keyframes rip{to{transform:scale(6);opacity:0}}
 #dayTitle.swap,#friend.swap{animation:swap .45s ease}
 @keyframes swap{from{opacity:0;transform:translateX(-24px);filter:blur(6px)}}
-</style>
-<style>
+
 #welcome{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:16px;overflow:auto;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 #welcome[hidden]{display:none}
 #welcome form{width:100%;max-width:420px;text-align:center}
 .avs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
 .avs button{font-size:1.8rem;background:rgba(255,255,255,.1);padding:6px}
 .avs button[aria-pressed=true]{background:rgba(255,255,255,.35);box-shadow:0 0 18px var(--gold);transform:scale(1.12)}
-</style>
-<div id="toast" role="status"></div>
-<div id="welcome" hidden><form class="card" id="join">
-<h2>أهلاً بيك في التحدي</h2>
-<input id="name" placeholder="اختار اسمك" maxlength="20" aria-label="اسمك" required>
-<div class="avs" id="avs"></div>
-<p id="joinErr" role="alert" style="margin:0 0 8px"></p>
-<button type="button" id="go">يلا نبدأ</button>
-<button type="button" id="back" style="margin-top:8px;background:transparent;color:var(--ink);border:1px solid var(--line)">رجوع</button>
-</form></div>
-<style>
+
 #login{position:fixed;inset:0;z-index:20;display:grid;place-content:center;gap:12px;padding:24px;background:#050505;text-align:center}
 #login[hidden]{display:none}#login button{max-width:320px}
+
+[hidden]{display:none!important}
+main{padding-bottom:110px}
+nav{position:fixed;z-index:6;bottom:calc(12px + env(safe-area-inset-bottom));left:16px;right:16px;max-width:420px;margin:auto;display:flex;gap:6px;padding:6px;border-radius:99px;border:1px solid var(--line);background:rgba(40,40,40,.55);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.5)}
+nav button{border-radius:99px;background:transparent;color:var(--ink)}
+nav button[aria-selected=true]{background:#fff;color:#000}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:18px;margin-top:8px;animation:up .5s ease backwards}
+.row.me{background:rgba(255,255,255,.16);border-color:#fff}
+.rank{width:2em;text-align:center;font-weight:800;font-size:1.2rem}
+.who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.who small{display:block;font-weight:400;color:var(--mute);font-size:.8rem}
+.fire{font-weight:800;white-space:nowrap}
+.ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-weight:600;margin-top:8px}
+
+[hidden]{display:none!important}
+main{padding-bottom:110px}
+nav{position:fixed;z-index:6;bottom:calc(12px + env(safe-area-inset-bottom));left:16px;right:16px;max-width:420px;margin:auto;display:flex;gap:6px;padding:6px;border-radius:99px;border:1px solid var(--line);background:rgba(40,40,40,.55);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.5)}
+nav button{border-radius:99px;background:transparent;color:var(--ink)}
+nav button[aria-selected=true]{background:#fff;color:#000}
+.row{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:18px;margin-top:8px;animation:up .5s ease backwards}
+.row.me{background:rgba(255,255,255,.16);border-color:#fff}
+.rank{width:2em;text-align:center;font-weight:800;font-size:1.2rem}
+.who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.who small{display:block;font-weight:400;color:var(--mute);font-size:.8rem}
+.fire{font-weight:800;white-space:nowrap}
+.ghost{background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-weight:600;margin-top:8px}
 </style>
-<div id="login"><h2>تحدي ٣٠ يوم مع الإنجيل</h2><button type="button" id="gbtn">ادخل بحساب جوجل</button><p id="lerr" role="alert">جاري التحميل…</p></div>
-<script>
+</head>
+<body>
+<div class="blob" style="background:#5c5c5c;top:-15vmin;right:-20vmin"></div>
+<div class="blob" style="background:#3a3a3a;top:40vh;left:-30vmin;animation-delay:-4s"></div>
+<div class="blob" style="background:#808080;bottom:-25vmin;right:-10vmin;animation-delay:-8s"></div>
+
+<div id="login"><svg class="cross" viewBox="0 0 40 52" aria-hidden="true"><path d="M16 2h8v12h12v8H24v28h-8V22H4v-8h12z" fill="#fff"/></svg><h1>تحدي ٣٠ يوم مع الإنجيل</h1><p>اقرأ كل يوم، وحافظ على الاستريك بتاعك</p><button type="button" id="gbtn" disabled>ادخل بحساب جوجل</button><p id="lerr" role="alert">جاري التحميل…</p></div>
+
+<main id="app" hidden>
+<header>
+<svg class="cross" viewBox="0 0 40 52" aria-hidden="true"><path d="M16 2h8v12h12v8H24v28h-8V22H4v-8h12z" fill="#fff"/></svg>
+<h1>تحدي ٣٠ يوم مع الإنجيل</h1>
+<p id="today"></p>
+</header>
+
+<div id="tabMe">
+<section class="card">
+<div id="msg"></div>
+<div class="stats"><div><b id="sDone">٠</b><span>يوم خلصته</span></div><div><b id="sStreak">٠</b><span>استريك 🔥</span></div><div><b id="sLeft">٣٠</b><span>يوم فاضل</span></div></div>
+<div class="p"><div class="top"><span>تقدمك</span><span id="pct">٠٪</span></div><div class="bar"><div class="fill" id="fill"></div></div></div>
+<div class="marks" id="marks"><span data-n="7">أسبوع</span><span data-n="14">أسبوعين</span><span data-n="21">٣ أسابيع</span><span data-n="30">التاج 🏆</span></div>
+<blockquote>«سِرَاجٌ لِرِجْلِي كَلَامُكَ وَنُورٌ لِسَبِيلِي»<small>مزمور ١١٩: ١٠٥ (فان دايك)</small></blockquote>
+</section>
+<section class="card"><h2>الأيام</h2><div class="days" id="days"></div></section>
+<section class="card">
+<h2 id="dayTitle"></h2>
+<div class="two">
+<label>الإنجيل أو السفر<input id="book" list="books" maxlength="60" placeholder="مثلاً: إنجيل يوحنا"></label>
+<label>الإصحاح<input id="chapter" inputmode="numeric" maxlength="12" placeholder="٣"></label>
+</div>
+<datalist id="books"></datalist>
+<label>الآية اللي شدتك (محدش هيشوفها غيرك)<textarea id="verse" rows="3" maxlength="600"></textarea></label>
+<label class="check"><input type="checkbox" id="done">قرأت ✅</label>
+<button type="button" id="saveBtn">حفظ اليوم</button>
+<button type="button" class="ghost" id="copy">انسخ يومي للمشاركة</button>
+<p id="status" aria-live="polite"></p>
+</section>
+</div>
+
+<div id="tabBoard" hidden>
+<section class="card"><h2>الترتيب حسب الاستريك</h2><p id="boardInfo" style="color:var(--mute);margin:0"></p><div id="board"></div></section>
+</div>
+
+<button type="button" class="ghost" id="edit">غيّر اسمك أو شكلك</button>
+<button type="button" class="ghost" id="out">تسجيل خروج</button>
+</main>
+
+<nav id="nav" hidden><button type="button" id="navMe" aria-selected="true">يومي</button><button type="button" id="navBoard" aria-selected="false">الترتيب</button></nav>
+
+<div id="toast" role="status"></div>
+<div id="welcome" hidden><div class="card" style="width:100%;max-width:420px;text-align:center">
+<h2>اسمك في الترتيب</h2>
+<input id="name" placeholder="اختار اسمك" maxlength="20" aria-label="اسمك">
+<div class="avs" id="avs"></div>
+<p style="color:var(--mute);font-size:.85rem;margin:0 0 8px">الناس هتشوف الاسم والشكل والاستريك وعدد الأيام بس</p>
+<p id="joinErr" role="alert" style="margin:0"></p>
+<button type="button" id="go">يلا نبدأ</button>
+<button type="button" class="ghost" id="back">رجوع</button>
+</div></div>
+<script type="module">
 const firebaseConfig={apiKey:"AIzaSyDhJiaddy5t6PaxDviiOL1EmRqk_XtvL9k",authDomain:"holy-5d91d.firebaseapp.com",projectId:"holy-5d91d",storageBucket:"holy-5d91d.firebasestorage.app",messagingSenderId:"961641351985",appId:"1:961641351985:web:151f621bdffaf9f6e8fe10"};
-const fb=(async()=>{
-  const box=document.getElementById('login'), btn=document.getElementById('gbtn'), err=document.getElementById('lerr');
-  const base='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
-  try{
-    const [A,U,F]=await Promise.all(['app','auth','firestore'].map(n=>import(base+n+'.js')));
-    const app=A.initializeApp(firebaseConfig), auth=U.getAuth(app), fs=F.getFirestore(app);
-    btn.onclick=async()=>{err.textContent='';try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){err.textContent='الدخول ما نجحش. افتح الموقع في Chrome أو Safari وجرب تاني. ('+(e.code||'')+')'}};
-    const user=await new Promise(res=>U.onAuthStateChanged(auth,u=>{if(u)res(u);else err.textContent=''}));
-    box.hidden=true;
-    const snap=d=>({id:d.id,exists:d.exists(),data:()=>d.data()});
-    const denied=e=>{box.hidden=false;btn.hidden=true;err.textContent=e.code==='permission-denied'?'الإيميل '+user.email+' مش مسموح له. راجع قواعد Firestore.':'مشكلة في الاتصال، حدّث الصفحة.'};
-    const db={
-      doc:p=>{const r=F.doc(fs,p);return{get:async()=>snap(await F.getDoc(r)),set:v=>F.setDoc(r,v),onSnapshot:cb=>F.onSnapshot(r,d=>cb(snap(d)),denied)}},
-      collection:p=>({onSnapshot:cb=>F.onSnapshot(F.collection(fs,p),q=>cb({docs:q.docs.map(snap),metadata:q.metadata}),denied)})
-    };
-    return {db,user:{id:async()=>user.uid,can:async()=>true}};
-  }catch(e){err.textContent='ما قدرتش أحمّل Firebase. اتأكد من النت وحدّث الصفحة.';return new Promise(()=>{})}
-})();
-window.claude={use:async n=>(await fb)[n]};
-</script>
-<script>
 const $=i=>document.getElementById(i), ar=n=>Number(n).toLocaleString('ar-EG');
 const BOOKS=['إنجيل متى','إنجيل مرقس','إنجيل لوقا','إنجيل يوحنا','أعمال الرسل','رومية','كورنثوس الأولى','كورنثوس الثانية','غلاطية','أفسس','فيلبي','كولوسي','تسالونيكي الأولى','تسالونيكي الثانية','تيموثاوس الأولى','تيموثاوس الثانية','تيطس','فليمون','العبرانيين','يعقوب','بطرس الأولى','بطرس الثانية','يوحنا الأولى','يوحنا الثانية','يوحنا الثالثة','يهوذا','الرؤيا','المزامير','الأمثال','التكوين','الخروج','إشعياء'];
-BOOKS.forEach(b=>{const o=document.createElement('option');o.value=b;$('books').append(o)});
-const KEY='bible30';
-let players={}, me='local', db=null, sel=1, dirty=false, start=null;
-const mine=()=>players[me]||(players[me]={name:'',days:{}});
-const dayNow=()=>{if(!start)return 1;const a=new Date(start+'T00:00'),b=new Date();b.setHours(0,0,0,0);return Math.min(30,Math.max(1,Math.round((b-a)/864e5)+1))};
-const localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const bars={};
-function render(){
-  const my=mine();
-  Object.entries(players).forEach(([id,p])=>{
-    let b=bars[id];
-    if(!b){const w=el('div','p'),top=el('div','top'),n=el('span'),pc=el('span'),bar=el('div','bar'),f=el('div','fill'),s=el('small');top.append(n,pc);bar.append(f);w.append(top,bar,s);$('players').append(w);b=bars[id]={n,pc,f,s}}
-    const done=Object.entries(p.days).filter(([,d])=>d.done).map(([k])=>+k);
-    let e=dayNow(); if(!done.includes(e))e--; let streak=0; while(done.includes(e)){streak++;e--}
-    const pct=Math.round(done.length/30*100);
-    b.n.textContent=(p.av||'🕊️')+' '+(p.name||'بدون اسم')+(id===me?' (أنت)':'');
-    b.pc.textContent=ar(pct)+'٪';
-    b.f.style.width=pct+'%';
-    b.s.textContent=`${ar(done.length)} من ${ar(30)} يوم · 🔥 متواصل ${ar(streak)}`+(pct===100?' · 🏆 مبروك!':'');
-  });
-  [...$('days').children].forEach((c,i)=>{const n=i+1;c.classList.toggle('done',!!my.days[n]?.done);c.classList.toggle('sel',n===sel);c.classList.toggle('now',!!start&&n===dayNow())});
-  $('dayTitle').textContent='اليوم '+ar(sel);
-  $('today').textContent=start?`النهارده اليوم ${ar(dayNow())} من ${ar(30)}`:'كل يوم قراءة، من غير ما نقطع';
-    stats();
-  if(!dirty)fill(my.days[sel]||{});
-  const f=$('friend');f.textContent='';
-  const others=Object.entries(players).filter(([id])=>id!==me);
-  if(!others.length)f.append(el('div','fr','لسه صاحبك ما سجلش حاجة.'));
-  others.forEach(([,p])=>{const d=p.days[sel];f.append(el('div','fr',(p.av||'🕊️')+' '+(p.name||'صاحبك')+': '+(d?`${d.done?'✅':'⏳'} ${d.book||''} ${d.chapter?'— إصحاح '+d.chapter:''}\n${d.verse||''}`:'لسه ما سجلش اليوم ده')))});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+BOOKS.forEach(b=>{const o=el('option');o.value=b;$('books').append(o)});
+const AVS=['🕊️','🦁','🐑','⭐','🔥','🌿','👑','⚓'];
+const CHEER=['برافو! خطوة جديدة 👏','جامد، كمّل على كده 🔥','يوم كمان اتكتب في رصيدك ✨','ربنا يباركك، مستنينك بكرة 🙏'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+n);return iso(d)};
+const today=()=>iso(new Date());
+let F,U,auth,fs,uid,profile={name:'',av:'🕊️',start:''},days={},board=[],sel=1,av='🕊️',drafts={},dirty=false,unsub;
+
+const dayNow=()=>profile.start?Math.min(30,Math.max(1,Math.round((new Date(today()+'T12:00')-new Date(profile.start+'T12:00'))/864e5)+1)):1;
+function calc(){
+  const d=Object.keys(days).filter(k=>days[k].done).map(Number);
+  let e=dayNow();if(!d.includes(e))e--;
+  let streak=0,end=e;while(d.includes(e)){streak++;e--}
+  return {done:d.length,streak,last:streak&&profile.start?addDays(profile.start,end-1):''};
 }
-const cheer=['برافو! خطوة جديدة 👏','جامد، كمّل على كده 🔥','يوم كمان اتكتب في رصيدك ✨','ربنا يباركك، مستنينك بكرة 🙏'];
-let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),2600)}
-function stats(){
-  const done=Object.entries(mine().days).filter(([,d])=>d.done).map(([k])=>+k);
-  let e=dayNow();if(!done.includes(e))e--;let st=0;while(done.includes(e)){st++;e--}
-  const n=done.length;
-  $('sDone').textContent=ar(n);$('sStreak').textContent=ar(st);$('sLeft').textContent=ar(30-n);
-  const name=mine().name||'يا بطل';
-  $('msg').textContent=n===30?`مبروك يا ${name}! كملت التحدي 🏆`:n>=21?`قربت جداً يا ${name}، ما توقفش`:n>=14?`نص الطريق وزيادة يا ${name} 💪`:n>=7?`أسبوع كامل وأكتر، عاش يا ${name}`:n?`بداية قوية يا ${name}`:`أول خطوة أهم خطوة يا ${name}`;
-  [...$('marks').children].forEach(m=>m.classList.toggle('on',n>=+m.dataset.n));
-}
+const read=()=>({book:$('book').value.trim(),chapter:$('chapter').value.trim(),verse:$('verse').value.trim(),done:$('done').checked});
 function fill(d){for(const k of['book','chapter','verse'])$(k).value=d[k]||'';$('done').checked=!!d.done}
-const drafts={}, read=()=>({book:$('book').value,chapter:$('chapter').value,verse:$('verse').value,done:$('done').checked});
 const say=t=>$('status').textContent=t;
-function cacheLocal(){try{localStorage.setItem(KEY,JSON.stringify({me:players.local,start}))}catch{}}
-async function ensureStart(){if(start)return;start=localDate();if(db){const r=await db.doc('meta/challenge').get();if(r.exists)start=r.data().start;else await db.doc('meta/challenge').set({start})}}
+let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const b=el('i','bit');b.style.cssText=`left:${Math.random()*100}vw;background:${['#fff','#bdbdbd','#7a7a7a','#e5e5e5'][i%4]};animation-delay:${Math.random()*.6}s`;document.body.append(b);setTimeout(()=>b.remove(),2800)}}
+
+function render(){
+  const c=calc(),n=c.done,name=profile.name||'يا بطل';
+  $('sDone').textContent=ar(n);$('sStreak').textContent=ar(c.streak);$('sLeft').textContent=ar(30-n);
+  $('pct').textContent=ar(Math.round(n/30*100))+'٪';$('fill').style.width=(n/30*100)+'%';
+  $('msg').textContent=n===30?`مبروك يا ${name}! كملت التحدي 🏆`:n>=21?`قربت جداً يا ${name}، ما توقفش`:n>=14?`نص الطريق وزيادة يا ${name} 💪`:n>=7?`أسبوع وأكتر، عاش يا ${name}`:n?`بداية قوية يا ${name}`:`أول خطوة أهم خطوة يا ${name}`;
+  [...$('marks').children].forEach(m=>m.classList.toggle('on',n>=+m.dataset.n));
+  [...$('days').children].forEach((b,i)=>{const k=i+1;b.classList.toggle('done',!!days[k]?.done);b.classList.toggle('sel',k===sel);b.classList.toggle('now',k===dayNow())});
+  $('dayTitle').textContent='اليوم '+ar(sel);
+  $('today').textContent=`أنت في اليوم ${ar(dayNow())} من ${ar(30)}`;
+}
+function renderBoard(){
+  const y=addDays(today(),-1);
+  const list=board.map(p=>{const on=p.last>=y;return{...p,on,s:on?Number(p.streak)||0:0,d:Number(p.done)||0}}).sort((a,b)=>b.s-a.s||b.d-a.d);
+  $('boardInfo').textContent=list.length?`المستمرين: ${ar(list.filter(p=>p.on).length)} من ${ar(list.length)}`:'لسه مفيش حد في الترتيب';
+  $('board').textContent='';
+  list.forEach((p,i)=>{
+    const row=el('div','row'+(p.id===uid?' me':''));row.style.animationDelay=Math.min(i,10)*50+'ms';
+    const who=el('div','who',(p.av||'🕊️')+' '+(p.name||'بدون اسم')+(p.id===uid?' (أنت)':''));
+    who.append(el('small',null,`${p.d>=30?'كمل التحدي 🏆':p.on?'مستمر ✅':'واقف ⏸️'} · ${ar(p.d)} يوم`));
+    row.append(el('div','rank',['🥇','🥈','🥉'][i]||ar(i+1)),who,el('div','fire','🔥 '+ar(p.s)));
+    $('board').append(row);
+  });
+}
+const publish=()=>{if(!profile.name)return Promise.resolve();const c=calc();return F.setDoc(F.doc(fs,'board',uid),{name:profile.name,av:profile.av,streak:c.streak,done:c.done,last:c.last})};
+const saveProfile=()=>F.setDoc(F.doc(fs,'users',uid),profile);
+
 async function saveDay(){
-  const n=sel, d={book:$('book').value.trim(),chapter:$('chapter').value.trim(),verse:$('verse').value.trim(),done:$('done').checked};
-  delete drafts[n];
+  const n=sel,d=read();
+  if(d.done&&n>dayNow()){$('done').checked=false;say('اليوم ده لسه ما جاش 😉');return false}
+  say('جاري الحفظ…');
   try{
-    await ensureStart();
-    mine().days[n]=d; dirty=false; render();
-    if(db){await savePlayer();await db.doc(`players/${me}/days/${n}`).set(d)}else cacheLocal();
-    say(db?'اتحفظ ✔️':'اتحفظ على الجهاز ده بس ✔️');
-  }catch{try{localStorage.setItem(KEY,JSON.stringify({me:mine(),start}));say('اتحفظ على الجهاز ده بس.')}catch{dirty=true;say('ما اتحفظش، جرب تاني.')}}
+    if(!profile.start){profile.start=today();await saveProfile()}
+    await F.setDoc(F.doc(fs,'users',uid,'days',String(n)),d);
+    days[n]=d;delete drafts[n];dirty=false;render();
+    await publish();say('اتحفظ ✔️');return true;
+  }catch(e){dirty=true;say('ما اتحفظش. اتأكد من النت وقواعد Firestore.');return false}
 }
-function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const b=el('i','bit');b.style.cssText=`left:${Math.random()*100}vw;background:${['#ffffff','#bdbdbd','#7a7a7a','#e5e5e5'][i%4]};animation-delay:${Math.random()*.6}s`;document.body.append(b);setTimeout(()=>b.remove(),2800)}}
-$('copy').onclick=async()=>{
-  const n=Object.values(mine().days).filter(d=>d.done).length;
-  const t=`تحدي ٣٠ يوم — اليوم ${ar(sel)} ${$('done').checked?'✅':'⏳'}\n${$('book').value} ${$('chapter').value?'— إصحاح '+$('chapter').value:''}\n${$('verse').value}\nتقدمي: ${ar(Math.round(n/30*100))}٪`;
-  try{await navigator.clipboard.writeText(t);say('اتنسخ ✔️ ابعته على واتساب')}catch{say('النسخ ما اشتغلش هنا.')}
-};
-for(let i=1;i<=30;i++){const b=el('button',null,ar(i));b.type='button';b.onclick=()=>{if(dirty)drafts[sel]=read();sel=i;dirty=false;if(drafts[i]){fill(drafts[i]);dirty=true}say(drafts[i]?'فيه كتابة لسه ما اتحفظتش':'');render()};$('days').append(b)}
-$('form').addEventListener('input',()=>dirty=true);
-$('saveBtn').onclick=saveDay;
-$('form').onsubmit=e=>e.preventDefault();
-$('done').onchange=()=>{if($('done').checked){if(sel>dayNow()){$('done').checked=false;say('اليوم ده لسه ما جاش، استناه 😉');return}party();toast(cheer[sel%cheer.length])}saveDay()};
-let av='🕊️', ready;
-const loaded=new Promise(r=>ready=r);
-['🕊️','🦁','🐑','⭐','🔥','🌿','👑','⚓'].forEach(x=>{const c=el('button',null,x);c.type='button';c.setAttribute('aria-pressed',x===av);c.onclick=()=>pick(x);$('avs').append(c)});
 function pick(x){av=x;[...$('avs').children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===x))}
-function welcome(){$('name').value=mine().name;pick(mine().av||'🕊️');$('back').hidden=!mine().name;$('welcome').hidden=false}
-$('back').onclick=()=>$('welcome').hidden=true;
-addEventListener('keydown',e=>{if(e.key==='Escape'&&mine().name)$('welcome').hidden=true});
-const savePlayer=()=>db?db.doc(`players/${me}`).set({name:mine().name,av:mine().av||'🕊️'}):Promise.resolve(cacheLocal());
-$('edit').onclick=welcome;
-async function join(){const n=$('name').value.trim();if(!n){$('joinErr').textContent='اكتب اسمك الأول ✍️';$('name').focus();return}$('joinErr').textContent='';Object.assign(mine(),{name:n,av});$('welcome').hidden=true;render();party();try{await savePlayer()}catch{say('الاسم ما اتحفظش.')}}
-$('go').onclick=join;
-$('join').onsubmit=e=>e.preventDefault();
-for(const [id,fn] of [['name',join],['book',saveDay],['chapter',saveDay]])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fn()}});
-loaded.then(()=>{if(!mine().name)welcome()});
-function boot(saved){
-  if(saved.sel)sel=saved.sel;
-  render();
-  if(saved.draft){fill(saved.draft);dirty=true}
+AVS.forEach(x=>{const c=el('button',null,x);c.type='button';c.onclick=()=>pick(x);$('avs').append(c)});
+function welcome(){$('name').value=profile.name;pick(profile.av||'🕊️');$('back').hidden=!profile.name;$('joinErr').textContent='';$('welcome').hidden=false}
+async function join(){
+  const n=$('name').value.trim();
+  if(!n){$('joinErr').textContent='اكتب اسمك الأول ✍️';return}
+  profile.name=n;profile.av=av;$('welcome').hidden=true;render();party();
+  try{await saveProfile();await publish()}catch{toast('الاسم ما اتحفظش، جرب تاني')}
 }
-window.claude?.hot?.snapshot(()=>({sel,draft:dirty?{book:$('book').value,chapter:$('chapter').value,verse:$('verse').value,done:$('done').checked}:null}));
-function loadLocal(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s){if(s.me)players.local=s.me;start=s.start;sel=dayNow()}}catch{}render()}
-window.claude?.hot?.ready?window.claude.hot.ready(d=>boot(d||{})):boot(window.claude?.hot?.data??{});
-(async()=>{
-  const [d,u]=window.claude?await Promise.all([claude.use('db'),claude.use('user')]):[null,null];
-  const uid=u&&await u.id();
-  if(!d||!uid||u.can&&await u.can('data.write')===false){loadLocal();$('friend').parentElement.hidden=true;say('المشاركة مش متاحة هنا، الحفظ على جهازك بس.');ready();return}
-  db=d;me=uid;delete players.local;delete bars.local;$('players').textContent='';
-  const subs=new Set(), fail=()=>say('مشكلة في تحميل البيانات.');
-  db.doc('meta/challenge').onSnapshot(s=>{if(s.exists){start=s.data().start;if(!dirty&&!Object.keys(mine().days).length)sel=dayNow();render()}},fail);
-  db.collection('players').onSnapshot(q=>{q.docs.forEach(doc=>{const id=doc.id;(players[id]||(players[id]={name:'',days:{}})).name=doc.data().name||'';players[id].av=doc.data().av||'';
-    if(!subs.has(id)){subs.add(id);db.collection(`players/${id}/days`).onSnapshot(s=>{s.docs.forEach(x=>players[id].days[x.id]=x.data());render()},fail)}});render();if(!q.metadata?.fromCache)ready()},fail);
-})();
-</script>
-<script>
-addEventListener('click',e=>{
-  if(!e.clientX&&!e.clientY)return;
-  const r=document.createElement('i');r.className='rip';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),650);
-});
-addEventListener('pointerdown',e=>{
-  const t=e.target.closest('button,input,textarea,label')||e.target.closest('.card');
-  if(!t)return;t.classList.add('press');
-  const up=()=>{setTimeout(()=>t.classList.remove('press'),110);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};
-  addEventListener('pointerup',up);addEventListener('pointercancel',up);
-});
-document.getElementById('days').addEventListener('click',()=>['dayTitle','friend'].forEach(i=>{const e=document.getElementById(i);e.classList.remove('swap');void e.offsetWidth;e.classList.add('swap')}));
+for(let i=1;i<=30;i++){const b=el('button',null,ar(i));b.type='button';b.onclick=()=>{
+  if(dirty)drafts[sel]=read();sel=i;dirty=!!drafts[i];fill(drafts[i]||days[i]||{});say(dirty?'فيه كتابة لسه ما اتحفظتش':'');render();
+  const h=$('dayTitle');h.classList.remove('swap');void h.offsetWidth;h.classList.add('swap')};$('days').append(b)}
+function tab(board_){$('tabMe').hidden=board_;$('tabBoard').hidden=!board_;$('navMe').setAttribute('aria-selected',!board_);$('navBoard').setAttribute('aria-selected',board_);if(board_)renderBoard();scrollTo({top:0,behavior:'smooth'})}
+$('navMe').onclick=()=>tab(false);$('navBoard').onclick=()=>tab(true);
+['book','chapter','verse'].forEach(i=>$(i).addEventListener('input',()=>dirty=true));
+['book','chapter'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')saveDay()}));
+$('saveBtn').onclick=saveDay;
+$('done').onchange=async()=>{const on=$('done').checked;if(await saveDay()&&on){party();toast(CHEER[sel%CHEER.length])}};
+$('copy').onclick=async()=>{const d=read(),c=calc();
+  try{await navigator.clipboard.writeText(`تحدي ٣٠ يوم — اليوم ${ar(sel)} ${d.done?'✅':'⏳'}\n${d.book}${d.chapter?' — إصحاح '+d.chapter:''}\n${d.verse}\nالاستريك: ${ar(c.streak)} 🔥`);say('اتنسخ ✔️')}catch{say('النسخ ما اشتغلش على المتصفح ده.')}};
+$('edit').onclick=welcome;$('go').onclick=join;$('back').onclick=()=>$('welcome').hidden=true;
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter')join()});
+
+addEventListener('click',e=>{if(!e.clientX&&!e.clientY)return;const r=el('i','rip');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),650)});
+addEventListener('pointerdown',e=>{const t=e.target.closest('button,input,textarea,label');if(!t)return;t.classList.add('press');
+  const up=()=>{setTimeout(()=>t.classList.remove('press'),110);removeEventListener('pointerup',up);removeEventListener('pointercancel',up)};addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+
+try{
+  const base='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+  const [A,au,fr]=await Promise.all(['app','auth','firestore'].map(n=>import(base+n+'.js')));
+  U=au;F=fr;const app=A.initializeApp(firebaseConfig);auth=U.getAuth(app);fs=F.getFirestore(app);
+  $('gbtn').disabled=false;
+  $('gbtn').onclick=async()=>{$('lerr').textContent='';try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){$('lerr').textContent='الدخول ما نجحش، افتح الموقع في Chrome أو Safari. ('+(e.code||'')+')'}};
+  $('out').onclick=async()=>{await U.signOut(auth);location.reload()};
+  U.onAuthStateChanged(auth,async user=>{
+    if(!user){$('lerr').textContent='';return}
+    uid=user.uid;$('lerr').textContent='جاري تحميل بياناتك…';
+    try{
+      const [p,q]=await Promise.all([F.getDoc(F.doc(fs,'users',uid)),F.getDocs(F.collection(fs,'users',uid,'days'))]);
+      if(p.exists())profile={...profile,...p.data()};
+      q.docs.forEach(x=>days[x.id]=x.data());
+      sel=dayNow();fill(days[sel]||{});render();
+      $('login').hidden=true;$('app').hidden=false;$('nav').hidden=false;
+      if(!profile.name)welcome();else await publish();
+      unsub?.();unsub=F.onSnapshot(F.collection(fs,'board'),s=>{board=s.docs.map(x=>({...x.data(),id:x.id}));renderBoard()},()=>$('boardInfo').textContent='الترتيب مش متاح، راجع قواعد Firestore.');
+    }catch(e){$('lerr').textContent='ما قدرتش أحمّل بياناتك. راجع قواعد Firestore وحدّث الصفحة.'}
+  });
+}catch{$('lerr').textContent='ما قدرتش أحمّل Firebase. اتأكد من النت وحدّث الصفحة.'}
 </script>
 </body>
 </html>
