@@ -402,18 +402,22 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 </script>
 <script type="module">
 let ctx,out;
-// calm synthesized bells with a soft echo, no audio files
-function setup(){
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
-  out=ctx.createBiquadFilter();out.type='lowpass';out.frequency.value=3200;out.connect(ctx.destination);
-  const d=ctx.createDelay(),fb=ctx.createGain(),wet=ctx.createGain();d.delayTime.value=.23;fb.gain.value=.32;wet.gain.value=.28;
-  out.connect(d);d.connect(fb).connect(d);d.connect(wet).connect(ctx.destination);
+// very soft synthesized tones with a light reverb, no audio files
+function room(c){
+  const out=c.createBiquadFilter();out.type='lowpass';out.frequency.value=2000;
+  const dry=c.createGain();out.connect(dry).connect(c.destination);
+  const len=Math.floor(c.sampleRate*1.8), ir=c.createBuffer(2,len,c.sampleRate);
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.5)}
+  const rv=c.createConvolver(),wet=c.createGain();rv.buffer=ir;wet.gain.value=.22;out.connect(rv).connect(wet).connect(c.destination);
+  return out;
+}
+function voice(c,dest,notes,vol,len){
+  notes.forEach(([f,at])=>[[1,1],[2,.08]].forEach(([mult,amp])=>{const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at,end=t+len/mult;
+    o.frequency.value=f*mult;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*amp,t+.05);g.gain.exponentialRampToValueAtTime(.0001,end);
+    o.connect(g).connect(dest);o.start(t);o.stop(end+.05)}));
 }
 function bell(notes,vol,len){
-  try{ctx||setup();ctx.resume();
-    notes.forEach(([f,at])=>[[1,1],[2,.22],[3,.07]].forEach(([mult,amp])=>{const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+at,end=t+len/mult;
-      o.frequency.value=f*mult;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*amp,t+.025);g.gain.exponentialRampToValueAtTime(.0001,end);
-      o.connect(g).connect(out);o.start(t);o.stop(end+.05)}))}catch{}
+  try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();out=room(ctx)}ctx.resume();voice(ctx,out,notes,vol*.35,len)}catch{}
 }
 const PENTA=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];
 addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='saveBtn')return;
