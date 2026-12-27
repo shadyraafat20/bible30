@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#050505">
+<link rel="manifest" href="manifest.json">
 <title>تحدي ٣٠ يوم مع الإنجيل</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -130,6 +131,8 @@ nav button[aria-selected=true]{background:#fff;color:#000}
 </header>
 
 <div id="tabMe">
+<button type="button" id="notif" style="margin-top:14px">فعّل إشعارات التشجيع 🔔</button>
+<p id="nmsg" role="status" style="text-align:center;margin:6px 0 0"></p>
 <section class="card">
 <div id="msg"></div>
 <div class="stats"><div><b id="sDone">٠</b><span>يوم خلصته</span></div><div><b id="sStreak">٠</b><span>استريك 🔥</span></div><div><b id="sLeft">٣٠</b><span>يوم فاضل</span></div></div>
@@ -256,6 +259,25 @@ $('saveBtn').onclick=saveDay;
 $('done').onchange=async()=>{const on=$('done').checked;if(await saveDay()&&on){party();toast(CHEER[sel%CHEER.length])}};
 $('copy').onclick=async()=>{const d=read(),c=calc();
   try{await navigator.clipboard.writeText(`تحدي ٣٠ يوم — اليوم ${ar(sel)} ${d.done?'✅':'⏳'}\n${d.book}${d.chapter?' — إصحاح '+d.chapter:''}\n${d.verse}\nالاستريك: ${ar(c.streak)} 🔥`);say('اتنسخ ✔️')}catch{say('النسخ ما اشتغلش على المتصفح ده.')}};
+const VAPID='BMriFrn5WdtK_Zfq568aYp_z9ZFnK8Pbxo0HyHbOdBHle7QLLwZH1TFdEjQXaINDUHCqHl4_lT-MBnxZ_0UNpIY';
+let M,app,token='';
+async function register(){
+  const base='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+  M??=await import(base+'messaging.js');
+  await navigator.serviceWorker.register('sw.js');
+  token=await M.getToken(M.getMessaging(app),{vapidKey:VAPID,serviceWorkerRegistration:await navigator.serviceWorker.ready});
+  if(!(profile.tokens||[]).includes(token)){profile.tokens=[...(profile.tokens||[]),token].slice(-5);await saveProfile()}
+  $('notif').hidden=true;$('nmsg').textContent='الإشعارات متفعلة على الجهاز ده 🔔';
+}
+async function enable(){
+  if(!('Notification' in window)||!('serviceWorker' in navigator)){$('nmsg').textContent='المتصفح ده ما بيدعمش الإشعارات. على الآيفون: ضيف الموقع للشاشة الرئيسية وافتحه من هناك.';return}
+  $('nmsg').textContent='جاري التفعيل…';
+  try{
+    if(await Notification.requestPermission()!=='granted'){$('nmsg').textContent='لازم تسمح بالإشعارات من إعدادات المتصفح.';return}
+    await register();
+  }catch(e){$('nmsg').textContent='ما اتفعلتش، جرب تاني. ('+(e.code||e.name)+')'}
+}
+$('notif').onclick=enable;
 $('edit').onclick=welcome;$('go').onclick=join;$('back').onclick=()=>$('welcome').hidden=true;
 $('name').addEventListener('keydown',e=>{if(e.key==='Enter')join()});
 
@@ -266,10 +288,10 @@ addEventListener('pointerdown',e=>{const t=e.target.closest('button,input,textar
 try{
   const base='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
   const [A,au,fr]=await Promise.all(['app','auth','firestore'].map(n=>import(base+n+'.js')));
-  U=au;F=fr;const app=A.initializeApp(firebaseConfig);auth=U.getAuth(app);fs=F.getFirestore(app);
+  U=au;F=fr;app=A.initializeApp(firebaseConfig);auth=U.getAuth(app);fs=F.getFirestore(app);
   $('gbtn').disabled=false;
   $('gbtn').onclick=async()=>{$('lerr').textContent='';try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}catch(e){$('lerr').textContent='الدخول ما نجحش، افتح الموقع في Chrome أو Safari. ('+(e.code||'')+')'}};
-  $('out').onclick=async()=>{await U.signOut(auth);location.reload()};
+  $('out').onclick=async()=>{if(token){profile.tokens=(profile.tokens||[]).filter(t=>t!==token);await saveProfile().catch(()=>{})}await U.signOut(auth);location.reload()};
   U.onAuthStateChanged(auth,async user=>{
     if(!user){$('lerr').textContent='';return}
     uid=user.uid;$('lerr').textContent='جاري تحميل بياناتك…';
@@ -279,6 +301,7 @@ try{
       q.docs.forEach(x=>days[x.id]=x.data());
       sel=dayNow();fill(days[sel]||{});render();
       $('login').hidden=true;$('app').hidden=false;$('nav').hidden=false;
+      if(window.Notification?.permission==='granted')register().catch(()=>{});
       if(!profile.name)welcome();else await publish();
       unsub?.();unsub=F.onSnapshot(F.collection(fs,'board'),s=>{board=s.docs.map(x=>({...x.data(),id:x.id}));renderBoard()},()=>$('boardInfo').textContent='الترتيب مش متاح، راجع قواعد Firestore.');
     }catch(e){$('lerr').textContent='ما قدرتش أحمّل بياناتك. راجع قواعد Firestore وحدّث الصفحة.'}
