@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050505">
 <link rel="manifest" href="manifest.json">
 <title>تحدي ٣٠ يوم مع الإنجيل</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Aref+Ruqaa&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#050505;--line:rgba(255,255,255,.2);--ink:#fff;--mute:#a3a3a3;--gold:#ffffff;--rose:#6b6b6b;--green:#ffffff}
 *{box-sizing:border-box}
@@ -131,6 +131,13 @@ nav button[aria-selected=true]{background:#fff;color:#000}
 </header>
 
 <div id="tabMe">
+<style>
+.verse{text-align:center;padding:26px 18px}
+.verse span{color:var(--mute);font-size:.85rem}
+.verse p{font-family:'Aref Ruqaa',Amiri,serif;font-size:1.75rem;line-height:2.1;margin:8px 0;text-shadow:0 0 18px rgba(255,255,255,.35);animation:appear 1.6s ease both}
+@keyframes appear{from{opacity:0;filter:blur(10px);transform:translateY(10px)}}
+</style>
+<section class="card verse"><span>آية النهارده</span><p id="vText"></p><span id="vRef"></span></section>
 <button type="button" id="notif" style="margin-top:14px">فعّل إشعارات التشجيع 🔔</button>
 <p id="nmsg" role="status" style="text-align:center;margin:6px 0 0"></p>
 <section class="card">
@@ -138,7 +145,7 @@ nav button[aria-selected=true]{background:#fff;color:#000}
 <div class="stats"><div><b id="sDone">٠</b><span>يوم خلصته</span></div><div><b id="sStreak">٠</b><span>استريك 🔥</span></div><div><b id="sLeft">٣٠</b><span>يوم فاضل</span></div></div>
 <div class="p"><div class="top"><span>تقدمك</span><span id="pct">٠٪</span></div><div class="bar"><div class="fill" id="fill"></div></div></div>
 <div class="marks" id="marks"><span data-n="7">أسبوع</span><span data-n="14">أسبوعين</span><span data-n="21">٣ أسابيع</span><span data-n="30">التاج 🏆</span></div>
-<blockquote>«سِرَاجٌ لِرِجْلِي كَلَامُكَ وَنُورٌ لِسَبِيلِي»<small>مزمور ١١٩: ١٠٥ (فان دايك)</small></blockquote>
+
 </section>
 <section class="card"><h2>الأيام</h2><div class="days" id="days"></div></section>
 <section class="card">
@@ -202,6 +209,30 @@ const say=t=>$('status').textContent=t;
 let tt;function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<60;i++){const b=el('i','bit');b.style.cssText=`left:${Math.random()*100}vw;background:${['#fff','#bdbdbd','#7a7a7a','#e5e5e5'][i%4]};animation-delay:${Math.random()*.6}s`;document.body.append(b);setTimeout(()=>b.remove(),2800)}}
 
+const VERSES=[
+['الرَّبُّ رَاعِيَّ فَلَا يُعْوِزُنِي شَيْءٌ','مزمور ٢٣: ١'],
+['تَعَالَوْا إِلَيَّ يَا جَمِيعَ الْمُتْعَبِينَ وَالثَّقِيلِي الْأَحْمَالِ، وَأَنَا أُرِيحُكُمْ','متى ١١: ٢٨'],
+['أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي','فيلبي ٤: ١٣'],
+['لَا تَخَفْ لِأَنِّي مَعَكَ. لَا تَتَلَفَّتْ لِأَنِّي إِلَهُكَ','إشعياء ٤١: ١٠'],
+['اَللهُ لَنَا مَلْجَأٌ وَقُوَّةٌ. عَوْنًا فِي الضِّيْقَاتِ وُجِدَ شَدِيدًا','مزمور ٤٦: ١'],
+['مُلْقِينَ كُلَّ هَمِّكُمْ عَلَيْهِ، لِأَنَّهُ هُوَ يَعْتَنِي بِكُمْ','بطرس الأولى ٥: ٧'],
+['سَلَامًا أَتْرُكُ لَكُمْ. سَلَامِي أُعْطِيكُمْ','يوحنا ١٤: ٢٧'],
+['اطْلُبُوا أَوَّلًا مَلَكُوتَ اللهِ وَبِرَّهُ، وَهَذِهِ كُلُّهَا تُزَادُ لَكُمْ','متى ٦: ٣٣'],
+['وَأَمَّا مُنْتَظِرُو الرَّبِّ فَيُجَدِّدُونَ قُوَّةً. يَرْفَعُونَ أَجْنِحَةً كَالنُّسُورِ','إشعياء ٤٠: ٣١'],
+['ذُوقُوا وَانْظُرُوا مَا أَطْيَبَ الرَّبَّ!','مزمور ٣٤: ٨'],
+['وَهَا أَنَا مَعَكُمْ كُلَّ الْأَيَّامِ إِلَى انْقِضَاءِ الدَّهْرِ','متى ٢٨: ٢٠'],
+['نَحْنُ نُحِبُّهُ لِأَنَّهُ هُوَ أَحَبَّنَا أَوَّلًا','يوحنا الأولى ٤: ١٩'],
+['تَوَكَّلْ عَلَى الرَّبِّ بِكُلِّ قَلْبِكَ، وَعَلَى فَهْمِكَ لَا تَعْتَمِدْ','أمثال ٣: ٥'],
+['الرَّبُّ نُورِي وَخَلَاصِي، مِمَّنْ أَخَافُ؟','مزمور ٢٧: ١'],
+['تَكْفِيكَ نِعْمَتِي، لِأَنَّ قُوَّتِي فِي الضَّعْفِ تُكْمَلُ','كورنثوس الثانية ١٢: ٩'],
+['أَلْقِ عَلَى الرَّبِّ هَمَّكَ فَهُوَ يَعُولُكَ','مزمور ٥٥: ٢٢'],
+['الرَّبُّ يُقَاتِلُ عَنْكُمْ وَأَنْتُمْ تَصْمُتُونَ','خروج ١٤: ١٤'],
+['طُوبَى لِلْأَنْقِيَاءِ الْقَلْبِ، لِأَنَّهُمْ يُعَايِنُونَ اللهَ','متى ٥: ٨'],
+['سِرَاجٌ لِرِجْلِي كَلَامُكَ وَنُورٌ لِسَبِيلِي','مزمور ١١٩: ١٠٥']
+];
+// same verse for everyone all day, changes at midnight
+const v=VERSES[(Math.floor(Date.parse(today())/864e5)*7)%VERSES.length];
+$('vText').textContent='«'+v[0]+'»';$('vRef').textContent=v[1]+' (فان دايك)';
 function render(){
   const c=calc(),n=c.done,name=profile.name||'يا بطل';
   $('sDone').textContent=ar(n);$('sStreak').textContent=ar(c.streak);$('sLeft').textContent=ar(30-n);
